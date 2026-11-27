@@ -120,6 +120,7 @@
 			}; name = Release; };
 		ADF8D10C1FBA999C12F23879 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
 				CODE_SIGN_IDENTITY = "-";
+				CONFIGURATION_BUILD_DIR = "$(PROJECT_DIR)/build/$(CONFIGURATION)";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
@@ -138,6 +139,7 @@
 			}; name = Debug; };
 		6791BF1F1E8A3A0981023556 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
 				CODE_SIGN_IDENTITY = "-";
+				CONFIGURATION_BUILD_DIR = "$(PROJECT_DIR)/build/$(CONFIGURATION)";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;

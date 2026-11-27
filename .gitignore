@@ -5,3 +5,5 @@
 build.log
 xcuserdata/
 *.xcuserstate
+build/
+dist/

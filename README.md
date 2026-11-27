@@ -4,6 +4,12 @@ A clipboard history for the Mac menu bar, built for VoiceOver and keyboard use f
 
 copy++ keeps everything you copy, text and images, and lets you put any of it back on the clipboard.
 
+## Install
+
+Download `copy++-1.0.dmg` from the [latest release](https://github.com/raja-763/copy-plus-plus/releases/latest), open it, and drag copy++ to Applications. It runs on macOS 14 or later, on Apple silicon and Intel.
+
+The app is ad hoc signed, not notarized, so the first launch is blocked. Open System Settings, go to Privacy & Security, find the message about copy++ and choose Open Anyway.
+
 ## Use it
 
 - **Menu bar:** click copy++ (VoiceOver: Control Option M twice, or find "copy++" in the menu extras). The nine most recent items are listed. Choose one, or press Command 1 to 9, to copy it again.
