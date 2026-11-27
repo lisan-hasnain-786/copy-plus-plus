@@ -1,0 +1,7 @@
+.build/
+.swiftpm/
+.local-build-env
+.DS_Store
+build.log
+xcuserdata/
+*.xcuserstate

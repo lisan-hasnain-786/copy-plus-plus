@@ -1,0 +1,28 @@
+# copy++
+
+A clipboard history for the Mac menu bar, built for VoiceOver and keyboard use first.
+
+copy++ keeps everything you copy, text and images, and lets you put any of it back on the clipboard.
+
+## Use it
+
+- **Menu bar:** click copy++ (VoiceOver: Control Option M twice, or find "copy++" in the menu extras). The nine most recent items are listed. Choose one, or press Command 1 to 9, to copy it again.
+- **History window:** press the global shortcut (Control Shift V by default) from any app. Focus lands on the newest item.
+  - Up and Down Arrow move through items. VoiceOver reads the content first, then the app it came from and how long ago.
+  - Return or Space copies the selected item. VO Space does the same, and the VoiceOver actions rotor has Copy and Delete.
+  - Delete removes an item. Escape closes the window and returns you to the app you were in.
+  - Tab or Command F moves to search. Typing filters the list and VoiceOver announces the match count. Down Arrow or Return jumps back to the list.
+- **Dark mode:** toggle it from the menu bar menu, the history window or Settings.
+- **Custom shortcut:** Settings, then the "Open history shortcut" button. Press it, then press your new combination. Escape cancels. copy++ refuses combinations with no Command, Control or Option, blocks Control Option because VoiceOver uses it, and tells you if another app already owns the shortcut.
+
+## Privacy
+
+History is saved to `~/Library/Application Support/copy++`, readable only by your user account. Items that password managers mark as concealed or transient are skipped by default (Settings can change this).
+
+## Build
+
+Needs macOS 14 or later.
+
+**Xcode:** open `CopyPlusPlus.xcodeproj`, choose the copy++ scheme and My Mac, then Run (Command R). The Debug build prints a trace to Xcode's console. To run the built-in self-test (it copies an item back, toggles dark mode, sets and restores a shortcut, and opens both windows), enable the `--self-test` argument in the copy++ scheme's Run settings.
+
+**Command line:** `./build.sh` builds a release with Swift Package Manager, signs it with your Apple Development identity (or ad hoc), installs `/Applications/copy++.app` and launches it. Put `BUNDLE_ID=com.you.copyplusplus` in `.local-build-env` to set your own bundle ID.
