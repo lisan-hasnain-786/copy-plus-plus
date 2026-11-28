@@ -6,7 +6,7 @@ copy++ keeps everything you copy, text and images, and lets you put any of it ba
 
 ## Install
 
-Download `copy++-1.0.dmg` from the [latest release](https://github.com/raja-763/copy-plus-plus/releases/latest), open it, and drag copy++ to Applications. It runs on macOS 14 or later, on Apple silicon and Intel.
+Download `copy++-1.0.dmg` from the [latest release](https://github.com/lisan-hasnain-786/copy-plus-plus/releases/latest), open it, and drag copy++ to Applications. It runs on macOS 14 or later, on Apple silicon and Intel.
 
 The app is ad hoc signed, not notarized, so the first launch is blocked. Open System Settings, go to Privacy & Security, find the message about copy++ and choose Open Anyway.
 
