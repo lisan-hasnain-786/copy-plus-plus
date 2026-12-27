@@ -3,6 +3,7 @@ Clipboard history for the Mac menu bar, built for VoiceOver and keyboard use fir
 ## Fixed in 1.1
 
 - After a search, Return and Delete only act on items you can see. Before, Delete could remove an item the search had hidden.
+- The Delete key removes the selected item.
 - A history file that can't be read is kept beside the new one. Before, the next copy replaced it.
 - Command+C, Command+V and similar keys can't be recorded as the shortcut, and recording stops when you leave the window.
 - Tab reaches every control, also when macOS's Keyboard navigation setting is off.

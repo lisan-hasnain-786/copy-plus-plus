@@ -101,7 +101,8 @@ struct HistoryView: View {
             .accessibilityHint("Return or Space copies the selected item. Delete removes it. Escape closes the window.")
             .onKeyPress(.return) { copySelected(); return .handled }
             .onKeyPress(.space) { copySelected(); return .handled }
-            .onKeyPress(.delete) { deleteSelected(); return .handled }
+            // The Delete key types U+007F, which `.delete` alone does not match.
+            .onKeyPress(keys: [.delete, .deleteForward, KeyEquivalent("\u{7F}")]) { _ in deleteSelected(); return .handled }
             .contextMenu(forSelectionType: ClipItem.ID.self) { ids in
                 if let item = lookup(ids.first) {
                     Button("Copy") { ClipActions.copy(item, fromWindow: true) }
