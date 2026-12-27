@@ -19,7 +19,7 @@ jobs:
           xcodebuild build -project CopyPlusPlus.xcodeproj -scheme "copy++" -configuration Release \
             -destination "generic/platform=macOS" -derivedDataPath build ONLY_ACTIVE_ARCH=NO ARCHS="arm64 x86_64" \
             CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" ENABLE_HARDENED_RUNTIME=NO
-          app="build/Build/Products/Release/copy++.app"
+          app="build/Release/copy++.app"
           codesign --verify --deep --strict "$app"
           lipo "$app/Contents/MacOS/copy++" -verify_arch arm64 x86_64
           version="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")"
@@ -40,4 +40,4 @@ jobs:
         run: |
           version="$(basename dist/*.dmg .dmg | sed 's/^copy++-//')"
           if gh release view "v$version" >/dev/null 2>&1; then echo "v$version already exists"; exit 1; fi
-          gh release create "v$version" dist/*.dmg --draft --target "$GITHUB_SHA" --title "copy++ $version" --notes "Draft"
+          gh release create "v$version" dist/*.dmg --draft --target "$GITHUB_SHA" --title "copy++ $version" --notes-file RELEASE_NOTES.md
