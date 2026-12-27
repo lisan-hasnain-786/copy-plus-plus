@@ -1,0 +1,19 @@
+name: Test
+
+# Tests every pull request. Publishes nothing.
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: swift test
+      - name: Build the Xcode project too
+        run: >
+          xcodebuild build -project CopyPlusPlus.xcodeproj -scheme "copy++" -configuration Release
+          CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" ENABLE_HARDENED_RUNTIME=NO

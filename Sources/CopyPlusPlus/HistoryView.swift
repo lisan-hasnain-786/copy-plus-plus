@@ -14,14 +14,7 @@ struct HistoryView: View {
 
     enum Field { case search, list }
 
-    private var filtered: [ClipItem] {
-        guard !query.isEmpty else { return store.items }
-        return store.items.filter { item in
-            (item.text ?? "").localizedCaseInsensitiveContains(query)
-                || (item.sourceApp ?? "").localizedCaseInsensitiveContains(query)
-                || (item.kind == .image && "image".localizedCaseInsensitiveContains(query))
-        }
-    }
+    private var filtered: [ClipItem] { store.items.matching(query) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -61,7 +54,11 @@ struct HistoryView: View {
                 .accessibilityHint("Type to filter. Press Down Arrow or Return to move to the list.")
                 .onSubmit(moveToList)
                 .onKeyPress(.downArrow) { moveToList(); return .handled }
-                .onChange(of: query) { announceCountSoon() }
+                .onChange(of: query) {
+                    // An item hidden by the search must not stay selected: Return or Delete would act on it.
+                    selection = filtered.selection(keeping: selection)
+                    announceCountSoon()
+                }
 
             Text("\(filtered.count) \(filtered.count == 1 ? "item" : "items")")
                 .font(.callout)
@@ -121,10 +118,14 @@ struct HistoryView: View {
         HStack {
             Toggle("Dark mode", isOn: $settings.darkMode)
                 .toggleStyle(.switch)
+                .keyReachable { settings.darkMode.toggle() }
             Spacer()
             Button("Clear All…") { confirmClear = true }
+                .keyReachable { confirmClear = true }
                 .disabled(store.items.isEmpty)
             Button("Settings…") { WindowManager.shared.showSettings() }
+                .keyboardShortcut(",", modifiers: .command)
+                .keyReachable { WindowManager.shared.showSettings() }
         }
         .padding(10)
     }
@@ -133,7 +134,7 @@ struct HistoryView: View {
 
     private func lookup(_ id: ClipItem.ID?) -> ClipItem? {
         guard let id else { return nil }
-        return store.items.first { $0.id == id }
+        return filtered.first { $0.id == id }
     }
 
     private func resetForOpen() {
@@ -148,10 +149,8 @@ struct HistoryView: View {
     }
 
     private func moveToList() {
-        guard let first = filtered.first else { return }
-        if selection == nil || !filtered.contains(where: { $0.id == selection }) {
-            selection = first.id
-        }
+        guard !filtered.isEmpty else { return }
+        selection = filtered.selection(keeping: selection)
         focus = .list
     }
 
@@ -182,6 +181,44 @@ struct HistoryView: View {
             Announcer.say(count == 0 ? "No matches" : "\(count) \(count == 1 ? "item" : "items")")
         }
     }
+}
+
+extension [ClipItem] {
+    func matching(_ query: String) -> [ClipItem] {
+        guard !query.isEmpty else { return self }
+        return filter { item in
+            (item.text ?? "").localizedCaseInsensitiveContains(query)
+                || (item.sourceApp ?? "").localizedCaseInsensitiveContains(query)
+                || (item.kind == .image && "image".localizedCaseInsensitiveContains(query))
+        }
+    }
+
+    /// The selection if it is still in the list, or the first item.
+    func selection(keeping id: ClipItem.ID?) -> ClipItem.ID? {
+        contains { $0.id == id } ? id : first?.id
+    }
+}
+
+/// macOS leaves these controls out of the Tab order until "Keyboard navigation" is switched on
+/// in System Settings. This puts them in it either way; Space and Return use them.
+private struct KeyReachable: ViewModifier {
+    let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
+
+    func body(content: Content) -> some View {
+        if NSApp.isFullKeyboardAccessEnabled {
+            content
+        } else {
+            content.focusable(isEnabled).onKeyPress(keys: [.space, .return], phases: .down) { _ in
+                action()
+                return .handled
+            }
+        }
+    }
+}
+
+extension View {
+    func keyReachable(_ action: @escaping () -> Void) -> some View { modifier(KeyReachable(action: action)) }
 }
 
 @MainActor

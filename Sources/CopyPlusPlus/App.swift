@@ -23,7 +23,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         AppSettings.shared.applyAppearance()
         ClipboardMonitor.shared.start()
         HotKeyManager.shared.onPress = { WindowManager.shared.toggleHistory() }
-        HotKeyManager.shared.register(AppSettings.shared.shortcut)
+        HotKeyManager.shared.apply(AppSettings.shared.shortcut)
         #if DEBUG
         SelfTest.runIfRequested()
         #endif
@@ -35,8 +35,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 struct MenuContent: View {
     @ObservedObject var store = HistoryStore.shared
     @ObservedObject var settings = AppSettings.shared
+    @ObservedObject var hotKeys = HotKeyManager.shared
 
     var body: some View {
+        if let problem = hotKeys.problemMessage { Text(problem) }
         Button("Show History…  \(settings.shortcut.symbolString)") {
             WindowManager.shared.showHistory()
         }
