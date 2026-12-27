@@ -6,6 +6,8 @@ import Carbon.HIToolbox
 struct CopyPlusPlusApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
+    init() { KeyboardNavigation.turnOn() }
+
     var body: some Scene {
         // "copy++" is the title VoiceOver reads for the menu bar item.
         MenuBarExtra("copy++", systemImage: "doc.on.clipboard") {
@@ -189,3 +191,14 @@ enum SelfTest {
     }
 }
 #endif
+
+/// macOS leaves buttons, menus, switches, sliders and date fields out of the Tab order until
+/// "Keyboard navigation" is switched on in System Settings. This turns it on inside this app
+/// only, for as long as it runs. Nothing is saved.
+enum KeyboardNavigation {
+    static func turnOn(_ defaults: UserDefaults = .standard) {
+        var arguments = defaults.volatileDomain(forName: UserDefaults.argumentDomain)
+        arguments["AppleKeyboardUIMode"] = 2
+        defaults.setVolatileDomain(arguments, forName: UserDefaults.argumentDomain)
+    }
+}

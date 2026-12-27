@@ -77,4 +77,12 @@ final class CopyPlusPlusTests: XCTestCase {
         XCTAssertFalse(hotKeys.apply(.defaultShortcut, announce: false))
         XCTAssertTrue(hotKeys.problemMessage?.contains("Control Shift V") == true)
     }
+
+    /// Pickers, sliders and date fields are only in the Tab order when this is on.
+    @MainActor
+    func testEveryControlIsInTheTabOrder() {
+        KeyboardNavigation.turnOn()
+        XCTAssertEqual(UserDefaults.standard.integer(forKey: "AppleKeyboardUIMode"), 2)
+        XCTAssertTrue(NSApplication.shared.isFullKeyboardAccessEnabled)
+    }
 }
