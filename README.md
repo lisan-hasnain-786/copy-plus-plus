@@ -6,7 +6,7 @@ copy++ keeps everything you copy, text and images, and lets you put any of it ba
 
 ## Install
 
-Download `copy++-1.0.dmg` from the [latest release](https://github.com/lisan-hasnain-786/copy-plus-plus/releases/latest), open it, and drag copy++ to Applications. It runs on macOS 14 or later, on Apple silicon and Intel.
+Download the DMG from the [latest release](https://github.com/lisan-hasnain-786/copy-plus-plus/releases/latest), open it, and drag copy++ to Applications. It runs on macOS 14 or later, on Apple silicon and Intel.
 
 The app is ad hoc signed, not notarized, so the first launch is blocked. Open System Settings, go to Privacy & Security, find the message about copy++ and choose Open Anyway.
 
@@ -19,7 +19,7 @@ The app is ad hoc signed, not notarized, so the first launch is blocked. Open Sy
   - Delete removes an item. Escape closes the window and returns you to the app you were in.
   - Tab or Command F moves to search. Typing filters the list and VoiceOver announces the match count. Down Arrow or Return jumps back to the list.
 - **Dark mode:** toggle it from the menu bar menu, the history window or Settings.
-- **Custom shortcut:** Settings, then the "Open history shortcut" button. Press it, then press your new combination. Escape cancels. copy++ refuses combinations with no Command, Control or Option, blocks Control Option because VoiceOver uses it, and tells you if another app already owns the shortcut.
+- **Custom shortcut:** Settings, then the "Open history shortcut" button. Press it, then press your new combination. Escape cancels. copy++ refuses combinations with no Command, Control or Option, blocks Control Option because VoiceOver uses it, refuses shortcuts that apps need for copying, pasting and the like, and tells you if macOS refuses the one you chose.
 
 ## Privacy
 

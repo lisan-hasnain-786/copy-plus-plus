@@ -79,9 +79,11 @@ final class HistoryStore: ObservableObject {
     private let indexURL: URL
     private let thumbnails = NSCache<NSString, NSImage>()
 
-    private init() {
-        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        folder = base.appendingPathComponent("copy++", isDirectory: true)
+    /// Tests pass their own folder.
+    init(folder: URL? = nil) {
+        self.folder = folder ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("copy++", isDirectory: true)
+        let folder = self.folder
         imagesFolder = folder.appendingPathComponent("images", isDirectory: true)
         indexURL = folder.appendingPathComponent("history.json")
         try? FileManager.default.createDirectory(at: imagesFolder, withIntermediateDirectories: true)
@@ -178,7 +180,13 @@ final class HistoryStore: ObservableObject {
         guard let data = try? Data(contentsOf: indexURL) else { return }
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
-        items = (try? decoder.decode([ClipItem].self, from: data)) ?? []
+        do {
+            items = try decoder.decode([ClipItem].self, from: data)
+        } catch {
+            // The next copy writes this file again, so keep what is in it.
+            let name = "history-unreadable-\(Int(Date().timeIntervalSince1970)).json"
+            try? FileManager.default.moveItem(at: indexURL, to: folder.appendingPathComponent(name))
+        }
     }
 
     private func save() {

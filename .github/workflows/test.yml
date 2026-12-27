@@ -1,0 +1,35 @@
+name: Test
+
+# Tests every pull request. Publishes nothing.
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: swift test
+      - name: Build the DMG
+        run: |
+          xcodebuild build -project CopyPlusPlus.xcodeproj -scheme "copy++" -configuration Release \
+            -destination "generic/platform=macOS" -derivedDataPath build ONLY_ACTIVE_ARCH=NO ARCHS="arm64 x86_64" \
+            CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" ENABLE_HARDENED_RUNTIME=NO
+          app="build/Release/copy++.app"
+          codesign --verify --deep --strict "$app"
+          lipo "$app/Contents/MacOS/copy++" -verify_arch arm64 x86_64
+          version="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")"
+          mkdir -p build/dmg dist
+          ditto "$app" "build/dmg/copy++.app"
+          ln -s /Applications build/dmg/Applications
+          hdiutil create -volname "copy++" -srcfolder build/dmg -format UDZO "dist/copy++-$version.dmg"
+      - name: Open the app from the DMG
+        run: |
+          hdiutil attach dist/*.dmg -nobrowse -readonly -mountpoint /tmp/dmg
+          open -n "/tmp/dmg/copy++.app"
+          sleep 10
+          pgrep -x "copy[+][+]"
+          pkill -x "copy[+][+]"
