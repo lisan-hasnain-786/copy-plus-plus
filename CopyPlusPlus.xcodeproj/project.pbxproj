@@ -9,6 +9,7 @@
 		80B40DD461DC991525EB1139 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0EA39B1FED64BDE44296835 /* App.swift */; };
 		AF0DE645A98DFAB71A50557E /* Clipboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADBC02ADD88DD24D45BB44F5 /* Clipboard.swift */; };
 		AA74E3977087FDC291D2EF53 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AC12CA7465D29EAB3F45D84 /* HistoryView.swift */; };
+		C4873DB7D4F740ED02C90BAD /* KeyPopUp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8650E95F1952F06667498473 /* KeyPopUp.swift */; };
 		AF11DCFD5FB48F4232C8A58B /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = A45FC383030E525417938043 /* Model.swift */; };
 		0845A3C55719678685F35BFF /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 014F03E627210915298B8D51 /* Settings.swift */; };
 		02280F2AE248526A2A428A75 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 344231C687A1F4BDC84AE838 /* SettingsView.swift */; };
@@ -20,6 +21,7 @@
 		D0EA39B1FED64BDE44296835 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		ADBC02ADD88DD24D45BB44F5 /* Clipboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Clipboard.swift; sourceTree = "<group>"; };
 		1AC12CA7465D29EAB3F45D84 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		8650E95F1952F06667498473 /* KeyPopUp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyPopUp.swift; sourceTree = "<group>"; };
 		A45FC383030E525417938043 /* Model.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
 		014F03E627210915298B8D51 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		344231C687A1F4BDC84AE838 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -43,6 +45,7 @@
 				D0EA39B1FED64BDE44296835 /* App.swift */,
 				ADBC02ADD88DD24D45BB44F5 /* Clipboard.swift */,
 				1AC12CA7465D29EAB3F45D84 /* HistoryView.swift */,
+				8650E95F1952F06667498473 /* KeyPopUp.swift */,
 				A45FC383030E525417938043 /* Model.swift */,
 				014F03E627210915298B8D51 /* Settings.swift */,
 				344231C687A1F4BDC84AE838 /* SettingsView.swift */,
@@ -79,6 +82,7 @@
 				80B40DD461DC991525EB1139 /* App.swift in Sources */,
 				AF0DE645A98DFAB71A50557E /* Clipboard.swift in Sources */,
 				AA74E3977087FDC291D2EF53 /* HistoryView.swift in Sources */,
+				C4873DB7D4F740ED02C90BAD /* KeyPopUp.swift in Sources */,
 				AF11DCFD5FB48F4232C8A58B /* Model.swift in Sources */,
 				0845A3C55719678685F35BFF /* Settings.swift in Sources */,
 				02280F2AE248526A2A428A75 /* SettingsView.swift in Sources */,

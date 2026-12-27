@@ -42,10 +42,10 @@ struct SettingsView: View {
             }
 
             Section("History") {
-                Picker("Keep up to", selection: $settings.historyLimit) {
-                    ForEach([50, 100, 200, 500, 1000], id: \.self) { n in
-                        Text("\(n) items").tag(n)
-                    }
+                LabeledContent("Keep up to") {
+                    KeyPopUp("Keep up to", selection: $settings.historyLimit,
+                             items: [50, 100, 200, 500, 1000].map { ($0, "\($0) items") })
+                        .fixedSize()
                 }
                 Toggle("Close the history window after copying", isOn: $settings.closeAfterCopy)
                     .keyReachable { settings.closeAfterCopy.toggle() }

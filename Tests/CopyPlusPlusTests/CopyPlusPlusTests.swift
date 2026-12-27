@@ -1,5 +1,6 @@
 import AppKit
 import Carbon.HIToolbox
+import SwiftUI
 import XCTest
 @testable import CopyPlusPlus
 
@@ -76,5 +77,26 @@ final class CopyPlusPlusTests: XCTestCase {
         let hotKeys = HotKeyManager { _ in OSStatus(eventHotKeyExistsErr) }
         XCTAssertFalse(hotKeys.apply(.defaultShortcut, announce: false))
         XCTAssertTrue(hotKeys.problemMessage?.contains("Control Shift V") == true)
+    }
+
+    /// The menu must be reachable whatever macOS's Keyboard navigation setting says.
+    @MainActor
+    func testAMenuTakesTheKeyboardAndReportsTheChoice() throws {
+        var chosen = 1
+        let view = NSHostingView(rootView: KeyPopUp("Size", selection: .init(get: { chosen }, set: { chosen = $0 }),
+                                                    items: [(1, "One"), (2, "Two")]))
+        view.frame = NSRect(x: 0, y: 0, width: 200, height: 40)
+        let window = NSWindow(contentRect: view.frame, styleMask: [.titled], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = view
+        view.layoutSubtreeIfNeeded()
+        func find(_ view: NSView) -> KeyPopUpButton? { view as? KeyPopUpButton ?? view.subviews.lazy.compactMap(find).first }
+        let button = try XCTUnwrap(find(view))
+        XCTAssertTrue(button.canBecomeKeyView)
+        XCTAssertEqual(button.accessibilityLabel(), "Size")
+        XCTAssertEqual(button.titleOfSelectedItem, "One")
+        button.selectItem(withTitle: "Two")
+        button.sendAction(button.action, to: button.target)
+        XCTAssertEqual(chosen, 2)
     }
 }
