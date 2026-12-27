@@ -32,8 +32,8 @@ jobs:
           hdiutil attach dist/*.dmg -nobrowse -readonly -mountpoint /tmp/dmg
           open -n "/tmp/dmg/copy++.app"
           sleep 10
-          pgrep -x "copy++"
-          pkill -x "copy++"
+          pgrep -x "copy[+][+]"
+          pkill -x "copy[+][+]"
       - name: Save a draft release
         env:
           GH_TOKEN: ${{ github.token }}
