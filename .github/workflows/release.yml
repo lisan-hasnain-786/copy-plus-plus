@@ -1,7 +1,7 @@
 name: Release
 
-# Runs only when someone starts it. Tests and builds copy++, then saves a draft release with
-# the DMG. A draft stays hidden until someone publishes it.
+# Runs only when someone starts it. Tests and builds copy++, then publishes the DMG.
+# If a test fails or the app doesn't open, nothing is published.
 on: workflow_dispatch
 
 permissions:
@@ -34,10 +34,10 @@ jobs:
           sleep 10
           pgrep -x "copy[+][+]"
           pkill -x "copy[+][+]"
-      - name: Save a draft release
+      - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version="$(basename dist/*.dmg .dmg | sed 's/^copy++-//')"
           if gh release view "v$version" >/dev/null 2>&1; then echo "v$version already exists"; exit 1; fi
-          gh release create "v$version" dist/*.dmg --draft --target "$GITHUB_SHA" --title "copy++ $version" --notes-file RELEASE_NOTES.md
+          gh release create "v$version" dist/*.dmg --target "$GITHUB_SHA" --title "copy++ $version" --notes-file RELEASE_NOTES.md
