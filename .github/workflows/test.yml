@@ -33,7 +33,3 @@ jobs:
           sleep 10
           pgrep -x "copy++"
           pkill -x "copy++"
-      - uses: actions/upload-artifact@v6
-        with:
-          name: dmg
-          path: dist
